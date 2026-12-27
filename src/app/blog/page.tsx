@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Writing — Sun Zhelun",
+  title: "Writing — Zhelun Sun",
   description:
     "Essays and notes on building LLM-based agent systems for scientific research and remote sensing.",
 };

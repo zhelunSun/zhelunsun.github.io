@@ -1,22 +1,16 @@
 @import "tailwindcss";
 
-/* ============================================
-   DESIGN TOKENS — Editorial AI Researcher Homepage
-   v2 (2026-06-15): Warm paper palette inspired by editorial design.
-   Replaces the cold academic-blue palette with a warm, paper-like
-   base + terracotta accent. Dark mode keeps the cold-navy temporarily
-   (to be warmed in Phase 2).
-   ============================================ */
+/* Warm paper and terracotta in both themes. */
 
 :root {
   /* Primary palette — warm paper, not pure white */
-  --color-bg: #F7F3EA;
+  --color-bg: #FCF9F0;
   --color-bg-secondary: #EFEADC;
   --color-bg-card: #FFFDF7;
   --color-bg-card-hover: #FBF8EE;
 
   /* Accent — warm terracotta (primary) */
-  --color-accent: #C96F50;
+  --color-accent: #A23F27;
   --color-accent-dim: #E89B7E;
   --color-accent-glow: rgba(201, 111, 80, 0.10);
   --color-accent-subtle: rgba(201, 111, 80, 0.06);
@@ -25,20 +19,20 @@
   --color-blue-soft: #7892A6;
 
   /* Text — charcoal, not pure black */
-  --color-text-primary: #181715;
+  --color-text-primary: #32271F;
   --color-text-secondary: #3D3A33;
-  --color-text-muted: #6F6A60;
+  --color-text-muted: #685E54;
 
   /* Borders — warm */
   --color-border: #D8D1C2;
-  --color-border-hover: #C96F50;
+  --color-border-hover: #A23F27;
 
   /* Shadows & effects — subtle, editorial prefers hairlines over shadows */
   --shadow-card: 0 1px 3px rgba(24, 23, 21, 0.04);
   --shadow-glow: 0 2px 12px rgba(201, 111, 80, 0.08);
 
   /* Sizing */
-  --max-width: 1080px;
+  --max-width: 926px;
   --max-width-article: 720px;
   --nav-height: 64px;
 
@@ -46,25 +40,23 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Dark Theme Overrides
-   NOTE: cold-navy retained temporarily. Phase 2 will warm this up
-   (deep warm-brown/charcoal instead of cold blue-black). */
+/* Dark theme */
 [data-theme='dark'] {
-  --color-bg: #0a0e1a;
-  --color-bg-secondary: #111827;
-  --color-bg-card: #1a2035;
-  --color-bg-card-hover: #1f2a45;
+  --color-bg: #1c1a18;
+  --color-bg-secondary: #282420;
+  --color-bg-card: #24211e;
+  --color-bg-card-hover: #312b25;
 
   --color-accent: #E89B7E;
-  --color-accent-dim: #C96F50;
+  --color-accent-dim: #A23F27;
   --color-accent-glow: rgba(232, 155, 126, 0.15);
   --color-accent-subtle: rgba(232, 155, 126, 0.06);
 
   --color-blue-soft: #9CB3C4;
 
   --color-text-primary: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+  --color-text-secondary: #d1cabe;
+  --color-text-muted: #b9afa3;
 
   --color-border: rgba(148, 163, 184, 0.12);
   --color-border-hover: rgba(232, 155, 126, 0.4);
@@ -135,8 +127,8 @@ h1, h2, h3, h4, h5, h6, .font-serif {
 }
 
 .section-spacing {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
 }
 
 .section-title {
@@ -348,4 +340,34 @@ h1, h2, h3, h4, h5, h6, .font-serif {
   border-radius: 50%;
   background: var(--color-text-muted);
   opacity: 0.5;
+}
+
+/* Home page */
+.intro-block {
+  display: grid;
+  grid-template-columns: 172px 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding-block: calc(var(--nav-height) + 3rem) 3rem;
+}
+.portrait { width: 172px; height: 172px; border-radius: 50%; object-fit: cover; object-position: center top; }
+.intro-block h1 { font-size: clamp(2.35rem, 5vw, 3.15rem); line-height: 1.15; letter-spacing: -.035em; }
+.intro-block h1 span { font: 400 1.1rem var(--font-inter), sans-serif; color: var(--color-text-muted); margin-left: .4rem; white-space: nowrap; }
+.affiliation { color: var(--color-text-muted); font-size: .94rem; margin-top: .35rem; }
+.research-interest { margin-top: 1rem; max-width: 55ch; font-size: 1.15rem; line-height: 1.56; }
+.work-links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .8rem; }
+.work-links a { color: var(--color-accent); font-size: .93rem; font-weight: 500; text-decoration: underline; text-underline-offset: .22em; }
+.work-links a:hover { color: var(--color-text-primary); }
+.work-entry, .side-layout { display: grid; grid-template-columns: 172px 1fr; gap: 3rem; color: var(--color-text-secondary); }
+.work-entry h3 { font-size: 1.38rem; color: var(--color-text-primary); line-height: 1.4; }
+.work-entry + .work-entry { border-top: 1px solid var(--color-border); padding-top: 1.45rem; margin-top: 1.45rem; }
+.side-layout { grid-template-columns: 46% 1fr; align-items: center; gap: 2rem; font-size: 1rem; }
+.side-layout img { width: 100%; height: auto; border: 1px solid var(--color-border); }
+@media (max-width: 700px) {
+  .intro-block, .work-entry, .side-layout { grid-template-columns: 1fr; gap: .7rem; }
+  .intro-block { padding-block: calc(var(--nav-height) + 1.4rem) 2rem; gap: 1.3rem; }
+  .portrait { width: 116px; height: 116px; }
+  .research-interest { font-size: 1.05rem; }
+  .section-spacing { padding-block: 2rem; }
+  .section-title { margin-bottom: 1.25rem; }
 }

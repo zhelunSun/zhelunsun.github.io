@@ -1,12 +1,12 @@
 // src/components/BlogPostCard.tsx
 // Card used in both the homepage "Writing" preview and the /blog list page.
 
-import Link from "next/link";
+// Navigate to the exported article HTML directly on GitHub Pages.
 import { BlogMeta } from "@/lib/blog";
 
 export default function BlogPostCard({ post }: { post: BlogMeta }) {
   return (
-    <Link
+    <a
       href={`/blog/${post.slug}/`}
       className="glass-card block group"
       aria-label={`Read: ${post.title}`}
@@ -36,6 +36,6 @@ export default function BlogPostCard({ post }: { post: BlogMeta }) {
           {post.excerpt}
         </p>
       </div>
-    </Link>
+    </a>
   );
 }

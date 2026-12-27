@@ -21,7 +21,7 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
     const post = getPost(p.slug);
     if (!post) return {};
     return {
-      title: `${post.title} — Sun Zhelun`,
+      title: `${post.title} — Zhelun Sun`,
       description: post.excerpt,
     };
   });
@@ -44,6 +44,7 @@ export default async function BlogPostPage({
           {/* Header */}
           <header className="mb-10" style={{ maxWidth: "var(--max-width-article)", margin: "0 auto 2.5rem" }}>
             <Link
+              prefetch={false}
               href="/blog/"
               className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors"
             >

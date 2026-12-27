@@ -1,3 +1,4 @@
+import { profile } from "@/data/profile";
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
@@ -25,20 +26,13 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Sun Zhelun | AI × Remote Sensing Researcher",
-  description:
-    "Personal website of Sun Zhelun (孙哲伦), Ph.D. candidate at Tsinghua University researching LLM-based multi-agent systems for remote sensing analysis.",
+  title: `${profile.name} | Long-Horizon Multimodal Agents`,
+  description: `${profile.name} (孙哲伦), ${profile.title} at ${profile.affiliation}. ${profile.bio}`,
   keywords: [
-    "Sun Zhelun",
-    "孙哲伦",
-    "Tsinghua University",
-    "remote sensing",
-    "LLM",
-    "multi-agent",
-    "AI",
-    "geospatial",
+    profile.name, "孙哲伦", "Tsinghua University", "multimodal agents",
+    "scientific workflows", "remote sensing", "agent evaluation",
   ],
-  authors: [{ name: "Sun Zhelun" }],
+  authors: [{ name: profile.name }],
 };
 
 export default function RootLayout({

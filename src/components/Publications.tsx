@@ -7,7 +7,7 @@ import { FileText } from "lucide-react";
 function PubCard({ pub, index }: { pub: Publication; index: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{
@@ -22,7 +22,7 @@ function PubCard({ pub, index }: { pub: Publication; index: number }) {
         <h3 className="text-[15px] font-semibold text-[var(--color-text-primary)] leading-snug group-hover:text-[var(--color-accent)] transition-colors">
           {("citation_full" in pub && typeof pub.citation_full === "string"
             ? pub.citation_full
-            : pub.citation)}
+            : pub.citation).replace(/(\d)--(?=\d)/g, "$1–")}
         </h3>
 
         {/* Action buttons */}

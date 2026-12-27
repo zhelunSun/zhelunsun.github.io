@@ -5,13 +5,13 @@ const identity = careerContent.identity;
 const affiliation = careerContent.education[0]?.institution ?? "";
 
 export const profile = {
-  name: identity.name,
+  name: sitePresentation.displayName,
   nameChinese: identity.name_zh,
-  title: identity.role,
+  title: sitePresentation.roleLabel,
   affiliation,
   location: identity.location,
   email: identity.email,
-  bio: identity.bio,
+  bio: sitePresentation.researchInterest,
   social: {
     github: identity.github,
     scholar: sitePresentation.scholarUrl,

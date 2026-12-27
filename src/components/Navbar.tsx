@@ -1,14 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import { profile } from "@/data/profile";
 import { Download, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Publications", href: "#publications" },
-  { label: "Work", href: "#projects" },
+  { label: "About", href: "/#about" },
+  { label: "Work", href: "/#projects" },
+  { label: "Publications", href: "/#publications" },
   { label: "Writing", href: "/blog/" },
 ];
 
@@ -33,12 +34,12 @@ export default function Navbar() {
     >
       <div className="section-container h-full flex items-center justify-between">
         {/* Logo / Name */}
-        <a
-          href="#"
+        <Link
+          href="/#about" aria-label={profile.name}
           className="text-lg font-bold tracking-tight text-[var(--color-text-primary)] hover:text-[var(--color-accent)] transition-colors"
         >
-          {profile.name}
-        </a>
+          <span className="font-serif text-2xl text-[var(--color-accent)]">ZS</span>
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-6">
@@ -68,7 +69,7 @@ export default function Navbar() {
           <button
             className="text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            aria-label="Toggle menu" aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
