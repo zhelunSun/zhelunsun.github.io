@@ -3,6 +3,9 @@
 /* Warm paper and terracotta in both themes. */
 
 :root {
+  --font-inter: 'Inter Variable';
+  --font-mono: 'JetBrains Mono Variable';
+  --font-serif: 'Newsreader Variable';
   /* Primary palette — warm paper, not pure white */
   --color-bg: #FCF9F0;
   --color-bg-secondary: #EFEADC;
